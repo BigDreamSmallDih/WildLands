@@ -1,0 +1,12 @@
+config_version=5
+
+[application]
+
+config/name="WILDLANDS"
+config/features=PackedStringArray("4.8")
+
+[rendering]
+
+renderer/rendering_method="forward_plus"
+renderer/rendering_method.mobile="mobile"
+textures/vram_compression/import_etc2_astc=true

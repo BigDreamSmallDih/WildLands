@@ -1,4 +1,5 @@
-# Proposal Arsitektur (BELUM DISETUJUI)
+# Arsitektur
+Engine (TD-001) disetujui. Bagian lain masih usulan; lihat TECHNICAL_DECISIONS.
 
 ## Engine
 Usul: **Godot 4.8 stable**, GDScript. C++ (GDExtension) hanya bila profiling membuktikan perlu.
