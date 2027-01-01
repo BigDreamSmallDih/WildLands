@@ -1,4 +1,5 @@
-# Proposal Arsitektur (BELUM DISETUJUI)
+# Arsitektur
+Engine (TD-001) disetujui. Bagian lain masih usulan; lihat TECHNICAL_DECISIONS.
 
 ## Engine
 Usul: **Godot 4.8 stable**, GDScript. C++ (GDExtension) hanya bila profiling membuktikan perlu.
@@ -27,11 +28,13 @@ Simulasi berupa data murni (tanpa Node per makhluk), berjalan pada tick tetap (a
 |---|---|---|
 | `SimClock` | engine -> semua | tick, hari, kecepatan, pause |
 | `SimRng` | engine -> simulasi | aliran acak ber-seed per sistem |
-| `WorldQuery` | engine -> Muse | `height(x,z)`, `biome(x,z)`, `water_depth(x,z)`, `temperature(x,z)` |
-| `WeatherState` | Muse -> WorkBuddyAI | hujan 0..1, awan 0..1, angin (Vector2), jam 0..24 |
+| `WorldQuery` | engine -> Muse | `height(x,z)`, `biome(x,z)`, `water_depth(x,z)`, `temperature(x,z)`, `find_water(from, radius)` |
+| `WeatherState` | Muse -> WorkBuddyAI | hujan 0..1, awan 0..1, angin (Vector2). Jam dari `SimClock.hour()` |
 | `SimSnapshot` | Muse -> rendering | per spesies: id, posisi, arah, skala, state animasi, fase animasi |
-| `SimEvents` | Muse -> UI, audio, QA | lahir, mati, makan (dengan id entitas) |
-| `SpeciesDef` | Gemini + Muse -> semua | Resource: `species_id`, mesh/LOD, parameter kebutuhan |
+| `SimEvents` | Muse -> UI, audio, QA | lahir, mati, makan, minum, ganti state. Satu instance milik simulasi, dipancarkan selama tick sebelum snapshot |
+| `SpeciesDef` | Gemini + Muse -> semua | Resource: `species_id`, mesh/LOD, field bertipe untuk gerak, kebutuhan, ambang; `extra` untuk eksperimen |
+
+State animasi: `AnimState.Value` (idle, walk, run, eat, drink, rest, alert). Nama klip Gemini sama dengan nama state. Pemetaan VAT (fps, baris per state) ditetapkan bersama di kontrak aset sebelum aset M0-06 dianggap final.
 
 Perubahan kontrak wajib lewat PR, disetujui penyedia dan pemakai.
 
