@@ -33,6 +33,8 @@ func temperature(_x: float, _z: float) -> float:
 func find_water(from: Vector3, max_radius: float) -> Variant:
 	if pond_radius <= 0.0:
 		return null
+	if max_radius >= 0.0 and water_depth(from.x, from.z) > 0.0:
+		return Vector3(from.x, 0.0, from.z)
 	var offset: Vector2 = Vector2(from.x, from.z) - pond_center
 	var reach: float = maxf(pond_radius - SHORE_INSET, 0.0)
 	var point: Vector2 = pond_center + offset.limit_length(reach)
