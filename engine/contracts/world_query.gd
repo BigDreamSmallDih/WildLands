@@ -18,5 +18,5 @@ extends RefCounted
 
 
 ## Titik air terdekat yang bisa dipakai minum (Vector3, water_depth > 0),
-## atau null bila tidak ada dalam max_radius.
+## atau null bila tidak ada dalam max_radius. Bila from sudah di air, from dikembalikan.
 @abstract func find_water(from: Vector3, max_radius: float) -> Variant

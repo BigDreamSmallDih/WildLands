@@ -7,6 +7,9 @@ extends RefCounted
 ## tick itu diterbitkan. Pendengar tidak boleh memancarkan atau mengubah simulasi.
 ## Id: hewan dan petak tumbuhan memakai satu ruang id yang stabil dan tidak dipakai ulang.
 
+## state_changed memakai state perilaku milik game/ (snake_case: idle, exploring,
+## searching_food, resting), bukan AnimState.
+
 signal born(id: int, species_id: StringName)
 signal died(id: int, species_id: StringName, cause: StringName)
 signal ate(eater_id: int, food_id: int)
