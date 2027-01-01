@@ -61,6 +61,8 @@ func test_flat_world_water(t: Object) -> void:
 		t.check(world.water_depth(found.x, found.z) > 0.0, "titik minum berair")
 		t.check(found.x < 16.0, "titik di tepi terdekat")
 	t.check(world.find_water(Vector3.ZERO, 5.0) == null, "di luar radius = null")
+	var wet := Vector3(24.98, 0.0, 0.0)
+	t.check(world.find_water(wet, 0.01) == wet, "sudah di air = titik itu sendiri")
 
 
 func test_engine_does_not_depend_on_game(t: Object) -> void:
