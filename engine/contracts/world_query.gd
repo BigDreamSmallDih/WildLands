@@ -1,23 +1,22 @@
+@abstract
 class_name WorldQuery
 extends RefCounted
 ## Kontrak: pertanyaan tentang lingkungan. Satuan meter dan derajat Celsius.
+## Data dunia (termasuk air) hanya dimiliki implementasi kontrak ini.
 
 
-func height(_x: float, _z: float) -> float:
-	assert(false, "WorldQuery.height belum diimplementasikan")
-	return 0.0
+@abstract func height(x: float, z: float) -> float
 
 
-func biome(_x: float, _z: float) -> StringName:
-	assert(false, "WorldQuery.biome belum diimplementasikan")
-	return &""
+@abstract func biome(x: float, z: float) -> StringName
 
 
-func water_depth(_x: float, _z: float) -> float:
-	assert(false, "WorldQuery.water_depth belum diimplementasikan")
-	return 0.0
+@abstract func water_depth(x: float, z: float) -> float
 
 
-func temperature(_x: float, _z: float) -> float:
-	assert(false, "WorldQuery.temperature belum diimplementasikan")
-	return 0.0
+@abstract func temperature(x: float, z: float) -> float
+
+
+## Titik air terdekat yang bisa dipakai minum (Vector3, water_depth > 0),
+## atau null bila tidak ada dalam max_radius.
+@abstract func find_water(from: Vector3, max_radius: float) -> Variant

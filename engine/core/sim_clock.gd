@@ -15,9 +15,10 @@ var _accumulator: float = 0.0
 
 
 func _init(p_tick_rate: int = 10, p_ticks_per_day: int = 12000) -> void:
-	assert(p_tick_rate > 0 and p_ticks_per_day > 0)
-	tick_rate = p_tick_rate
-	ticks_per_day = p_ticks_per_day
+	if p_tick_rate <= 0 or p_ticks_per_day <= 0:
+		push_error("SimClock: tick_rate dan ticks_per_day harus lebih dari 0")
+	tick_rate = maxi(p_tick_rate, 1)
+	ticks_per_day = maxi(p_ticks_per_day, 1)
 
 
 ## Mengembalikan jumlah tick yang harus dijalankan pemanggil.

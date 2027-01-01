@@ -9,6 +9,8 @@ Status: DIUSULKAN / DISETUJUI / DIGANTI.
 | TD-004 | Aset glTF (`.glb`) sesuai kontrak aset | DIUSULKAN | - | Gemini, WorkBuddyAI |
 | TD-005 | Volumetric fog hanya desktop, fallback di Android | DIUSULKAN | - | WorkBuddyAI |
 
+Catatan: nilai renderer dan `import_etc2_astc` di `project.godot` bersifat sementara sampai TD-002 disetujui.
+
 ## Belum diputuskan
 - Gaya visual (low-poly atau realistis).
 - Peran pemain (pengamat, pengelola, atau karakter di dunia).
