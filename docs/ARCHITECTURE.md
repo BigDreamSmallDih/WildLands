@@ -38,12 +38,47 @@ State animasi: `AnimState.Value` (idle, walk, run, eat, drink, rest, alert). Nam
 
 Perubahan kontrak wajib lewat PR, disetujui penyedia dan pemakai.
 
-## Kontrak aset (Gemini <-> WorkBuddyAI)
-- Format `.glb` (glTF 2.0). 1 unit = 1 m, Y ke atas, model menghadap +Z, pivot di tengah telapak.
-- Nama: `kategori_nama_lodN.glb`, contoh `animal_deer_lod0.glb`.
-- Tekstur: albedo (sRGB), normal (OpenGL, Y+), ORM (R=AO, G=roughness, B=metallic). Maksimum awal 1024 px.
-- Anggaran segitiga awal (akan diukur ulang): hewan 3000, pohon 2000, rumput 12.
-- Hewan yang di-instancing memakai vertex animation texture atau animasi shader, bukan skeleton. Hewan dekat kamera boleh memakai skeleton.
+## Kontrak aset v1 (Gemini <-> WorkBuddyAI, Muse)
+Status: v1.1. Boleh direvisi lewat PR.
+
+**Aset M0 (dibuat di Blendra, yang belum mendukung tekstur gambar, skeleton, dan animasi)**
+Untuk M0, bagian Tekstur dan Animasi di bawah **tidak berlaku**:
+- Warna dari material polos (warna, roughness, metallic), maksimum 4 material per model.
+- Satu model statis per `.glb` (`_lod0` saja), tanpa LOD1.
+- Gerak (jalan, makan) dibuat prosedural di shader/kode oleh WorkBuddyAI.
+- Saat ekspor, hanya satu model yang terlihat di scene; alas di y = 0, menghadap +Z.
+- Ukuran acuan: rusa tinggi sekitar 1,2 m (maks. 3000 segitiga); rumput sekitar 0,3 m (maks. 12 segitiga).
+
+**Berkas**
+- Format `.glb` (glTF 2.0). 1 unit = 1 m, Y ke atas, model menghadap +Z, pivot di tengah telapak, transform sudah di-apply.
+- Kategori sah: `animal`, `plant`, `tree`, `rock`, `prop`.
+- `species_id` = `kategori_nama` (snake_case), contoh `animal_deer`, `plant_grass`.
+
+**Folder**
+```
+assets/species/<species_id>/
+    <species_id>_lod0.glb
+    <species_id>_lod1.glb
+    <species_id>_albedo.png
+    <species_id>_normal.png
+    <species_id>_orm.png
+    <species_id>.tres        (SpeciesDef: Gemini mengisi mesh, Muse mengisi parameter)
+```
+
+**Tekstur:** file PNG terpisah, tidak di-embed di `.glb`, dipakai bersama semua LOD. albedo (sRGB), normal (OpenGL, Y+), ORM (R=AO, G=roughness, B=metallic). Maksimum 1024 px.
+
+**LOD dan segitiga (anggaran awal, akan diukur ulang)**
+| Kategori | LOD wajib | LOD0 | LOD1 |
+|---|---|---|---|
+| animal | 2 | 3000 | 1000 |
+| tree | 2 | 2000 | 600 |
+| plant | 1 | 12 | - |
+| rock, prop | 1 | 500 | - |
+
+**Animasi (hanya `animal`)**
+- Klip bernama sama dengan `AnimState` huruf kecil, 30 fps, di dalam `_lod0.glb` dengan skeleton, semuanya loop.
+- M0 wajib: `idle`, `walk`, `eat`, `drink`, `rest`. Menyusul: `run`, `alert`.
+- Gemini hanya menyerahkan skeleton dan klip. Bake vertex animation texture untuk instancing dikerjakan pipeline rendering (WorkBuddyAI), yang juga menetapkan tata letak teksturnya.
 
 ## Target performa awal (usulan, belum diukur)
 Android kelas menengah 30 FPS, desktop 60 FPS, dengan 200 hewan dan 10.000 instance vegetasi. Perangkat uji Android harus ditentukan.
