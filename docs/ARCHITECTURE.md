@@ -39,7 +39,15 @@ State animasi: `AnimState.Value` (idle, walk, run, eat, drink, rest, alert). Nam
 Perubahan kontrak wajib lewat PR, disetujui penyedia dan pemakai.
 
 ## Kontrak aset v1 (Gemini <-> WorkBuddyAI, Muse)
-Status: DIUSULKAN, menunggu review Gemini dan WorkBuddyAI.
+Status: v1.1. Boleh direvisi lewat PR.
+
+**Aset M0 (dibuat di Blendra, yang belum mendukung tekstur gambar, skeleton, dan animasi)**
+Untuk M0, bagian Tekstur dan Animasi di bawah **tidak berlaku**:
+- Warna dari material polos (warna, roughness, metallic), maksimum 4 material per model.
+- Satu model statis per `.glb` (`_lod0` saja), tanpa LOD1.
+- Gerak (jalan, makan) dibuat prosedural di shader/kode oleh WorkBuddyAI.
+- Saat ekspor, hanya satu model yang terlihat di scene; alas di y = 0, menghadap +Z.
+- Ukuran acuan: rusa tinggi sekitar 1,2 m (maks. 3000 segitiga); rumput sekitar 0,3 m (maks. 12 segitiga).
 
 **Berkas**
 - Format `.glb` (glTF 2.0). 1 unit = 1 m, Y ke atas, model menghadap +Z, pivot di tengah telapak, transform sudah di-apply.
