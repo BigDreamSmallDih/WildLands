@@ -41,12 +41,26 @@ func test_snapshot(t: Object) -> void:
 	t.check(snapshot.species.size() == 1, "satu spesies")
 	t.check(snapshot.for_species(&"deer").count() == 2, "dua individu")
 	t.check(snapshot.for_species(&"deer").is_consistent(), "array sejajar")
+	t.check(snapshot.get_species(&"wolf") == null, "spesies tak dikenal = null")
+	t.check(snapshot.species.size() == 1, "membaca tidak menambah entri")
 
 
 func test_flat_world(t: Object) -> void:
 	var world: WorldQuery = FlatWorld.new()
 	t.check(world.height(5.0, 5.0) == 0.0, "datar")
 	t.check(world.biome(0.0, 0.0) == &"grassland", "biome")
+
+
+func test_flat_world_water(t: Object) -> void:
+	var world: WorldQuery = FlatWorld.new(Vector2(20.0, 0.0), 5.0)
+	t.check(world.water_depth(0.0, 0.0) == 0.0, "darat")
+	t.check(world.water_depth(20.0, 0.0) > 0.0, "kolam")
+	var found: Variant = world.find_water(Vector3.ZERO, 30.0)
+	t.check(found is Vector3, "air ditemukan")
+	if found is Vector3:
+		t.check(world.water_depth(found.x, found.z) > 0.0, "titik minum berair")
+		t.check(found.x < 16.0, "titik di tepi terdekat")
+	t.check(world.find_water(Vector3.ZERO, 5.0) == null, "di luar radius = null")
 
 
 func test_engine_does_not_depend_on_game(t: Object) -> void:
